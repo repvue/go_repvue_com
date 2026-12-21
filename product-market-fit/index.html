@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top 20 Companies by Product-Market Fit | RepVue</title>
+<meta name="description" content="How sales reps rate their own company's product-market fit, Jul to Dec 2026.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://go.repvue.com/product-market-fit">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RepVue">
+<meta property="og:title" content="Top 20 Companies by Product-Market Fit">
+<meta property="og:description" content="How sales reps rate their own company's product-market fit, Jul to Dec 2026.">
+<meta property="og:url" content="https://go.repvue.com/product-market-fit">
+<meta name="twitter:card" content="summary">
+<style>
+@font-face{font-family:soehne;font-weight:400;font-display:swap;src:url(/quota-meter/fonts/soehne-buch.woff2) format("woff2")}
+@font-face{font-family:soehne;font-weight:500;font-display:swap;src:url(/quota-meter/fonts/soehne-kraftig.woff2) format("woff2")}
+@font-face{font-family:soehne;font-weight:700;font-display:swap;src:url(/quota-meter/fonts/soehne-halbfett.woff2) format("woff2")}
+:root{--ink:#001927;--muted:#5c6b77;--blue:#0077cc;--blue-dark:#005fa3;--green:#00b876;--green-dark:#198754;--bar-up:#2e9d6a;--bar-down:#d4574f;--track:#eaecef;--bg:#f9f9fa}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:soehne,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.4}
+a{color:inherit;text-decoration:none}
+.hero{position:relative;overflow:hidden;background:radial-gradient(79.76% 79.76% at 50% 20.24%,#022c4b 0%,#00162b 100%);color:#fff;padding:28px 20px 96px}
+.hero-bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;user-select:none}
+.hero .wrap{position:relative;z-index:1}
+.wrap{max-width:860px;margin:0 auto}
+.wordmark{display:block;height:24px;width:132px;margin:0 0 44px}
+.logo{flex:none;width:56px;height:56px;border:1px solid #e1e4e8;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.logo img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.hero h1{margin:0 0 12px;font-size:40px;line-height:1.1;font-weight:700}
+.hero p{margin:0;max-width:34em;font-size:18px;line-height:1.45;color:rgba(255,255,255,.88)}
+.btn{display:inline-block;box-sizing:border-box;max-width:100%;margin-top:22px;background:#0077cc;color:#fff;border:1px solid #0077cc;border-radius:6px;padding:11px 16px;font-size:16px;font-weight:500;line-height:1.3;text-align:center;text-decoration:none}
+.btn:hover{background:#0066b3;border-color:#0066b3}
+.list{position:relative;z-index:2;margin-top:-64px;padding:0 20px 40px}
+.card-head{background:#fff;border-radius:15px 15px 0 0;box-shadow:0 3px 5px rgba(0,0,0,.06),0 1px 5px rgba(0,0,0,.03);padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.card-head h2{margin:0;font-size:20px;font-weight:500;display:flex;align-items:center;gap:10px}
+.pill{background:#eaecef;border-radius:4px;padding:0 8px;font-weight:500;font-size:16px}
+.card-head .sort{color:var(--muted);font-size:14px}
+.orgs{background:#fff;padding:0 0 4px}
+.org{position:relative;display:flex;align-items:center;gap:14px;margin:0 0 -1px;padding:16px 20px;overflow:hidden;background:#fff;border:1px solid #e1e4e8;transition:background-color .12s}
+.org.hiring{z-index:1;background:linear-gradient(rgba(0,184,118,.04),rgba(0,184,118,.04)),#fff;border:1px dashed var(--green-dark)}
+.tag{align-self:flex-start;border-radius:4px;padding:2px 8px;font-size:13px;font-weight:500;line-height:1.4}
+.t-data{background:#e0effb;color:#0a5a96}.t-sec{background:#ece6fa;color:#5b3aa6}.t-vert{background:#fdf0e1;color:#96500a}.t-fin{background:#e0f5ec;color:#11694a}.t-dev{background:#e5ecf2;color:#3f5668}
+.org:hover{background:linear-gradient(rgba(0,119,204,.07),rgba(0,119,204,.07)),#fff}
+.org:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.rank{flex:none;width:22px;text-align:right;color:var(--muted);font-size:14px;font-weight:500}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.name{font-size:19px;font-weight:500;line-height:1.2}
+.go{color:var(--blue);font-size:14px;font-weight:500}
+.org:hover .go{text-decoration:underline}
+.score{flex:none;width:96px;border:1px solid #e1e4e8;border-radius:8px;background:#fff;text-align:center;padding:8px 0 7px}
+.score strong{display:block;color:var(--blue);font-size:25px;font-weight:700;line-height:1.1}
+.score small{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
+.ribbon{position:absolute;top:13px;right:-31px;width:112px;transform:rotate(45deg);background:var(--green);color:#fff;font-size:11px;font-weight:500;letter-spacing:.04em;text-align:center;padding:3px 0}
+.notes{background:#fff;border-radius:0 0 15px 15px;padding:18px 20px 22px;color:var(--muted);font-size:13px;line-height:1.55;box-shadow:0 3px 6px rgba(0,0,0,.04)}
+.notes p{margin:0 0 4px}
+.cta{background:#0e2a47;color:#fff;text-align:center;padding:40px 20px 44px}
+.cta h2{margin:0 0 18px;font-size:26px;line-height:1.25;font-weight:700}
+.cta .alt{display:block;margin-top:16px;color:rgba(255,255,255,.85);font-size:15px;text-decoration:underline}
+@media (max-width:560px){
+ .hero{padding:22px 16px 88px}.hero h1{font-size:34px}.hero p{font-size:17px}.btn{padding:10px 14px;font-size:15px}.logo{width:44px;height:44px}
+ .list{padding:0 12px 28px}.org{padding:16px 14px;gap:10px}.rank{width:18px}.name{font-size:17px}.score{width:76px}.score strong{font-size:21px}.score small{font-size:11px}
+ .ribbon{top:10px;right:-36px;width:104px;font-size:10px}.card-head{padding:16px 14px}
+}
+@media (prefers-reduced-motion:reduce){.org{transition:none}}
+.org.hiring .score{margin-top:20px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="hero-bg" src="/quota-meter/header-home.webp" alt="" width="1433" height="716" fetchpriority="high">
+  <div class="wrap">
+    <img class="wordmark" src="/quota-meter/repvue-white.png" alt="RepVue" width="132" height="24">
+    <h1>Top 20 Companies by Product-Market Fit</h1>
+    <p>How sales reps rate their own company's product-market fit, from 1 to 5. Jul to Dec 2026.</p>
+    <a class="btn" href="https://www.repvue.com/companies" data-track="top-find-company">Find Your Company</a>
+  </div>
+</header>
+
+<main class="list">
+  <div class="wrap">
+    <div class="card-head">
+      <h2>Top companies <span class="pill">20</span></h2>
+      <span class="sort">Sorted by average product-market fit rating</span>
+    </div>
+    <div class="orgs">
+<a class="org" href="https://www.repvue.com/companies/Databricks" data-track="company:Databricks">
+  <span class="rank">1</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/itdoslncucob14glb4ioe32e4iiy?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" decoding="async"></span>
+  <span class="main">
+    <span class="name">Databricks</span>
+    <span class="tag t-data">Data &amp; AI</span>
+    <span class="go">View full profile <span aria-hidden="true">&rarr;</span></span>
+  </span>
+  <span class="score"><strong>4.88</strong><small>out of 5</small></span>
+</a>
+<a class="org hiring" href="https://www.repvue.com/companies/harvey-ai" data-track="company:harvey-ai">
+  <span class="rank">2</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/mfac9fz5hc972f2id33gkagwmz2y?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" decoding="async"></span>
+  <span class="main">
+    <span class="name">Harvey</span>
+    <span class="tag t-data">Data &amp; AI</span>
+    <span class="go">View full profile <span aria-hidden="true">&rarr;</span></span>
+  </span>
+  <span class="score"><strong>4.86</strong><small>out of 5</small></span>
+  <span class="ribbon">HIRING</span>
+</a>
+<a class="org hiring" href="https://www.repvue.com/companies/MaintainX" data-track="company:MaintainX">
+  <span class="rank">2</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/e09s0k49ye44shp11mbhe2poppcc?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" decoding="async"></span>
+  <span class="main">
+    <span class="name">MaintainX</span>
+    <span class="tag t-vert">Vertical / Industry</span>
+    <span class="go">View full profile <span aria-hidden="true">&rarr;</span></span>
+  </span>
+  <span class="score"><strong>4.86</strong><small>out of 5</small></span>
+  <span class="ribbon">HIRING</span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Wiz" data-track="company:Wiz">
+  <span class="rank">4</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/ndvt5s0x7r4fx4yj5r0zg5e8n8jc?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" decoding="async"></span>
+  <span class="main">
+    <span class="name">Wiz</span>
+    <span class="tag t-sec">Cybersecurity</span>
+    <span class="go">View full profile <span aria-hidden="true">&rarr;</span></span>
+  </span>
+  <span class="score"><strong>4.84</strong><small>out of 5</small></span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Ramp" data-track="company:Ramp">
+  <span class="rank">5</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/m8f5dbtzx6wardc6qbp5lc8n8aau?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" decoding="async"></span>
+  <span class="main">
+    <span class="name">Ramp</span>
+    <span class="tag t-fin">Finance &amp; ERP</span>
+    <span class="go">View full profile <span aria-hidden="true">&rarr;</span></span>
+  </span>
+  <span class="score"><strong>4.82</strong><small>out of 5</small></span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Crowdstrike" data-track="company:Crowdstrike">
+  <span class="rank">6</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/9oa9tz349skluryeqsgtvax2bdax?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" decoding="async"></span>
+  <span class="main">
+    <span class="name">CrowdStrike</span>
+    <span class="tag t-sec">Cybersecurity</span>
+    <span class="go">View full profile <span aria-hidden="true">&rarr;</span></span>
+  </span>
+  <span class="score"><strong>4.75</strong><small>out of 5</small></span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Snowflake" data-track="company:Snowflake">
+  <span class="rank">7</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/fdjmo5qij5kz14zgz6c6pnukryoy?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main">
+    <span class="name">Snowflake</span>
+    <span class="tag t-data">Data &amp; AI</span>
+    <span class="go">View full profile <span aria-hidden="true">&rarr;</span></span>
+  </span>
+  <span class="score"><strong>4.67</strong><small>out of 5</small></span>
+</a>
+<a class="org hiring" href="https://www.repvue.com/companies/Verkada" data-track="company:Verkada">
+  <span class="rank">8</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/cmdi9clymxinhoxiaxtlovpk7v7o?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main">
+    <span class="name">Verkada</span>
+    <span class="tag t-vert">Vertical / Industry</span>
+    <span class="go">View full profile <span aria-hidden="true">&rarr;</span></span>
+  </span>
+  <span class="score"><strong>4.62</strong><small>out of 5</small></span>
+  <span class="ribbon">HIRING</span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/TripActions" data-track="company:TripActions">
+  <span class="rank">9</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/95xidfafzwd5ifohha01fqqwmjq8?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main">
+    <span class="name">Navan</span>
+    <span class="tag t-fin">Finance &amp; ERP</span>
+    <span class="go">View full profile <span aria-hidden="true">&rarr;</span></span>
+  </span>
+  <span class="score"><strong>4.61</strong><small>out of 5</small></span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/NinjaOne" data-track="company:NinjaOne">
+  <span class="rank">10</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/17wv7lmacm4x0mwd9selo2we7yf4?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main">
+    <span class="name">NinjaOne</span>
+    <span class="tag t-dev">DevOps &amp; Dev Tools</span>
+    <span class="go">View full profile <span aria-hidden="true">&rarr;</span></span>
+  </span>
+  <span class="score"><strong>4.60</strong><small>out of 5</small></span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Datadog" data-track="company:Datadog">
+  <span class="rank">11</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/1o2j60jq7zlfwfwh5j9pk3r0swpq?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main">
+    <span class="name">Datadog</span>
+    <span class="tag t-dev">DevOps &amp; Dev Tools</span>
+    <span class="go">View full profile <span aria-hidden="true">&rarr;</span></span>
+  </span>
+  <span class="score"><strong>4.57</strong><small>out of 5</small></span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Amazonwebservices" data-track="company:Amazonwebservices">
+  <span class="rank">11</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/i2okpgr8fq8r7v7hfusv6phg53dj?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main">
+    <span class="name">AWS</span>
+    <span class="tag t-data">Data &amp; AI</span>
+    <span class="go">View full profile <span aria-hidden="true">&rarr;</span></span>
+  </span>
+  <span class="score"><strong>4.57</strong><small>out of 5</small></span>
+</a>
+<a class="org hiring" href="https://www.repvue.com/companies/Stripe" data-track="company:Stripe">
+  <span class="rank">13</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/9y8spdq6c7dorc6gqvt8d3i3lktq?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main">
+    <span class="name">Stripe</span>
+    <span class="tag t-fin">Finance &amp; ERP</span>
+    <span class="go">View full profile <span aria-hidden="true">&rarr;</span></span>
+  </span>
+  <span class="score"><strong>4.53</strong><small>out of 5</small></span>
+  <span class="ribbon">HIRING</span>
+</a>
+<a class="org hiring" href="https://www.repvue.com/companies/Samsara" data-track="company:Samsara">
+  <span class="rank">13</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/dt2i068b6p68gyx579fgup2ef20a?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main">
+    <span class="name">Samsara</span>
+    <span class="tag t-vert">Vertical / Industry</span>
+    <span class="go">View full profile <span aria-hidden="true">&rarr;</span></span>
+  </span>
+  <span class="score"><strong>4.53</strong><small>out of 5</small></span>
+  <span class="ribbon">HIRING</span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/rubrik" data-track="company:rubrik">
+  <span class="rank">15</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/u4cl5go75hjoopwfi6efzwbhsd7h?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main">
+    <span class="name">Rubrik</span>
+    <span class="tag t-sec">Cybersecurity</span>
+    <span class="go">View full profile <span aria-hidden="true">&rarr;</span></span>
+  </span>
+  <span class="score"><strong>4.51</strong><small>out of 5</small></span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/PaloAltoNetworks" data-track="company:PaloAltoNetworks">
+  <span class="rank">16</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/zo0xq1gyyexveklyfi0u8q5dmxz4?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main">
+    <span class="name">Palo Alto Networks</span>
+    <span class="tag t-sec">Cybersecurity</span>
+    <span class="go">View full profile <span aria-hidden="true">&rarr;</span></span>
+  </span>
+  <span class="score"><strong>4.50</strong><small>out of 5</small></span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/CloudFlare" data-track="company:CloudFlare">
+  <span class="rank">17</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/6qlaa04pmshbu0iu8ykspqflun2d?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main">
+    <span class="name">Cloudflare</span>
+    <span class="tag t-sec">Cybersecurity</span>
+    <span class="go">View full profile <span aria-hidden="true">&rarr;</span></span>
+  </span>
+  <span class="score"><strong>4.49</strong><small>out of 5</small></span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Jobber" data-track="company:Jobber">
+  <span class="rank">18</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/k5x8j7own8unjv7ynfkp07l8j72f?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main">
+    <span class="name">Jobber</span>
+    <span class="tag t-vert">Vertical / Industry</span>
+    <span class="go">View full profile <span aria-hidden="true">&rarr;</span></span>
+  </span>
+  <span class="score"><strong>4.46</strong><small>out of 5</small></span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Chainguard" data-track="company:Chainguard">
+  <span class="rank">19</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/eqi88c1q540t5m8t2f9re4uaoyq2?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main">
+    <span class="name">Chainguard</span>
+    <span class="tag t-sec">Cybersecurity</span>
+    <span class="go">View full profile <span aria-hidden="true">&rarr;</span></span>
+  </span>
+  <span class="score"><strong>4.45</strong><small>out of 5</small></span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/everpure" data-track="company:everpure">
+  <span class="rank">19</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/p040ivlpmempbsf51sb3hphcndnh?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main">
+    <span class="name">Everpure</span>
+    <span class="tag t-dev">DevOps &amp; Dev Tools</span>
+    <span class="go">View full profile <span aria-hidden="true">&rarr;</span></span>
+  </span>
+  <span class="score"><strong>4.45</strong><small>out of 5</small></span>
+</a>
+    </div>
+    <div class="notes">
+      <p>Average product-market fit rating given by sales reps since July 1, 2026, on a scale of 1 to 5.</p>
+      <p>Only companies with 50+ ratings in that period are ranked. Companies with the same average share a rank.</p>
+      <p>Source: RepVue, Dec 2026.</p>
+    </div>
+  </div>
+</main>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>GTM decision intelligence on 16,000+ companies</h2>
+    <a class="alt" href="https://www.repvue.com/companies" data-track="footer-all-companies">Browse all companies</a>
+  </div>
+</section>
+
+  <!-- Mixpanel (User Production project). Keep this block on every page. -->
+  <script type="text/javascript">
+    (function (f, b) { if (!b.__SV) { var e, g, i, h; window.mixpanel = b; b._i = []; b.init = function (e, f, c) { function g(a, d) { var b = d.split("."); 2 == b.length && ((a = a[b[0]]), (d = b[1])); a[d] = function () { a.push([d].concat(Array.prototype.slice.call(arguments, 0))); }; } var a = b; "undefined" !== typeof c ? (a = b[c] = []) : (c = "mixpanel"); a.people = a.people || []; a.toString = function (a) { var d = "mixpanel"; "mixpanel" !== c && (d += "." + c); a || (d += " (stub)"); return d; }; a.people.toString = function () { return a.toString(1) + ".people (stub)"; }; i = "disable time_event track track_pageview track_links track_forms track_with_groups add_group set_group remove_group register register_once alias unregister identify name_tag set_config reset opt_in_tracking opt_out_tracking has_opted_in_tracking has_opted_out_tracking clear_opt_in_out_tracking start_batch_senders people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user people.remove".split(" "); for (h = 0; h < i.length; h++) g(a, i[h]); var j = "set set_once union unset remove delete".split(" "); a.get_group = function () { function b(c) { d[c] = function () { call2_args = arguments; call2 = [c].concat(Array.prototype.slice.call(call2_args, 0)); a.push([e, call2]); }; } for (var d = {}, e = ["get_group"].concat(Array.prototype.slice.call(arguments, 0)), c = 0; c < j.length; c++) b(j[c]); return d; }; b._i.push([e, f, c]); }; b.__SV = 1.2; e = f.createElement("script"); e.type = "text/javascript"; e.async = !0; e.src = "undefined" !== typeof MIXPANEL_CUSTOM_LIB_URL ? MIXPANEL_CUSTOM_LIB_URL : "file:" === f.location.protocol && "//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js".match(/^\/\//) ? "https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js" : "//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js"; g = f.getElementsByTagName("script")[0]; g.parentNode.insertBefore(e, g); } })(document, window.mixpanel || []);
+  </script>
+  <script>
+    mixpanel.init("__MIXPANEL_TOKEN__", { track_pageview: false, cross_subdomain_cookie: true });
+    mixpanel.track_pageview({ site: "go.repvue.com", landing_page: location.pathname });
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest("[data-track]");
+      if (!el) return;
+      mixpanel.track("Landing CTA Click", {
+        site: "go.repvue.com",
+        landing_page: location.pathname,
+        cta: el.getAttribute("data-track"),
+        href: el.getAttribute("href") || null
+      }, { transport: "sendBeacon" });
+    });
+  </script>
+
+</body>
+</html>
