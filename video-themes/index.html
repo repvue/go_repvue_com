@@ -207,14 +207,14 @@ li.claimed{background:transparent;border-style:dashed}
 
 <script>
 {
-// To mark a theme as taken, change its claimed: false to claimed: true. claimed: "example" shows a sample claimed card; change it back to false to reopen the theme.
+// To mark a theme as taken, change its claimed: false to claimed: true. Change it back to false to reopen the theme.
 const THEMES = [
   {id:"cybersecurity", claimed:false, name:"Cybersecurity", list:[["VMware",67.26,"Broadcom"],["Veeam",58.33],["Wiz",57.82,"Google"],["Nutanix",54.41],["Akamai",54.32]]},
   {id:"data-ai", claimed:false, name:"Data and AI", list:[["AWS",67.17,"Amazon"],["Databricks",63.26],["Snowflake",60.79],["Google Cloud",59.6,"Google"],["Samsara",54.52]]},
   {id:"developer-tools", claimed:false, name:"Developer tools", list:[["GitHub",72.08,"Microsoft"],["Vercel",66.76],["Stripe",66.03],["JFrog",58.2],["HashiCorp",56.89,"IBM"]]},
   {id:"sales-tools", claimed:false, name:"Sales tools", list:[["Nooks",86.25],["UserGems",75],["Gong",54.93],["ZoomInfo",49.35],["Outreach",46.51]]},
-  {id:"marketing-tools", claimed:"example", name:"Marketing tools", list:[["Amazon Ads",61.3,"Amazon"],["Intercom",57.96],["Podium",53.62],["Attentive",51.56],["Braze",49.27]]},
-  {id:"hr-payroll", claimed:"example", name:"HR and payroll tools", list:[["Rippling",58.5],["Deel",58.34],["Justworks",51.47],["Greenhouse",49.96],["ADP",49.4]]},
+  {id:"marketing-tools", claimed:true, name:"Marketing tools", list:[["Amazon Ads",61.3,"Amazon"],["Intercom",57.96],["Podium",53.62],["Attentive",51.56],["Braze",49.27]]},
+  {id:"hr-payroll", claimed:true, name:"HR and payroll tools", list:[["Rippling",58.5],["Deel",58.34],["Justworks",51.47],["Greenhouse",49.96],["ADP",49.4]]},
   {id:"finance-tools", claimed:false, name:"Finance tools", list:[["Ramp",73.87],["Navan",59.93],["Carta",59.4],["Intuit",56.28],["Xero",53.68]]},
   {id:"industry-software", claimed:false, name:"Industry software", list:[["Phreesia",75.45],["Veeva",69.17],["ServiceTitan",61.98],["Everlaw",61.39],["Autodesk",58.86]]},
   {id:"medical-devices", claimed:false, name:"Medical devices", list:[["Boston Scientific",64.88],["Arthrex",64.71],["Intuitive",64.41],["Stryker",62.58],["Zimmer Biomet",61.67]]},
@@ -222,7 +222,7 @@ const THEMES = [
 ];
 const own = (n,p) => p && !n.startsWith(p) ? ` <small>part of ${p}</small>` : "";
 const rows = l => l.map(([n,v,p]) => `<li><span>${n}${own(n,p)}</span><b>${Math.round(v)}%</b><i style="--w:${v}%"></i></li>`).join("");
-document.getElementById("board").innerHTML = THEMES.map(t => `<li id="${t.id}" class="${t.claimed ? "claimed" : ""}"><div class="hd"><h3>${t.name}</h3><span class="tag ${t.claimed ? "gone" : "open"}">${t.claimed ? "Claimed" : "Open"}</span></div>${t.claimed ? `<p>${t.claimed === "example" ? "Example of a claimed theme." : "Another creator has this theme."}</p>` : ""}<ol class="rows">${rows(t.list)}</ol></li>`).join("");
+document.getElementById("board").innerHTML = THEMES.map(t => `<li id="${t.id}" class="${t.claimed ? "claimed" : ""}"><div class="hd"><h3>${t.name}</h3><span class="tag ${t.claimed ? "gone" : "open"}">${t.claimed ? "Claimed" : "Open"}</span></div>${t.claimed ? "<p>Another creator has this theme.</p>" : ""}<ol class="rows">${rows(t.list)}</ol></li>`).join("");
 document.getElementById("big").innerHTML = [["$1M","Grafana Labs","$226K on target, 56% hit quota"],["$750K","HashiCorp","$250K on target, 57% hit quota"],["$600K","Vercel","$245K on target, 67% hit quota"]].map(([a,n,s]) => `<li><b>${a}</b><span>${n}</span><small>${s}</small></li>`).join("");
 const setPos = f => { looks.classList.toggle("front", f); document.getElementById("front").setAttribute("aria-pressed", f); document.getElementById("below").setAttribute("aria-pressed", !f); };
 document.getElementById("front").onclick = () => setPos(true);
