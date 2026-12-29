@@ -10,7 +10,7 @@ and structure when asked for a page "in the same style".
    It is served at `go.repvue.com/spring-promo`.
 2. Edit `index.html`. Keep the Mixpanel block at the bottom of the template unchanged.
 3. Work on a branch, not `main`. Vercel posts a preview URL on the branch. Check the page there
-   (desktop and mobile), then merge to `main` to publish.
+   (desktop and mobile), then merge to `main` to publish. Tracking is off on preview URLs, so test events only on the live site.
 
 ## Rules that have bitten us
 

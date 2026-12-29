@@ -2,6 +2,10 @@
 # Copies the site into public/ and injects the Mixpanel token from the
 # MIXPANEL_TOKEN environment variable (set in the Vercel project settings).
 set -e
+# Preview deploys have no token: build them with tracking off.
+if [ "${VERCEL_ENV:-}" = "preview" ]; then
+  MIXPANEL_TOKEN="${MIXPANEL_TOKEN:-preview-tracking-off}"
+fi
 : "${MIXPANEL_TOKEN:?MIXPANEL_TOKEN is not set}"
 rm -rf public
 mkdir public
