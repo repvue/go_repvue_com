@@ -44,6 +44,9 @@ in the `redirects` list in `vercel.json` (this is an allowed edit) and share tha
   `utm_campaign` (`<partner>_MM/DD/YYYY`, with `/` written as `%2F`), `utm_content`, `utm_term`.
 - One short link per partner and post, so attribution stays correct. Do not repoint or reuse a
   link that has already been posted; add a new one such as `/sdr2`.
+- If a bare page URL is already posted, add a redirect from the page to itself with the UTMs and
+  `"missing": [{"type": "query", "key": "utm_source"}]` (see `/enterprise-ae-pay`). Without that
+  condition it loops. Every untagged visit is then credited to that partner.
 - Check it with `curl -sI`, which sends no tracking events. Opening it in a browser counts as a
   real visit from that partner.
 
