@@ -2,5 +2,12 @@
   "buildCommand": "sh build.sh",
   "outputDirectory": "public",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/sdr",
+      "destination": "/sdr-pay?utm_source=influencer&utm_medium=linkedin&utm_campaign=ryanwalsh_12%2F29%2F2026&utm_content=ryanwalsh&utm_term=post",
+      "permanent": false
+    }
+  ]
 }

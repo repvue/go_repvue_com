@@ -34,6 +34,19 @@ and structure when asked for a page "in the same style".
 - **Style:** no em dashes in any copy. Match repvue.com buttons: background #0077cc, white text,
   16px, weight 500, radius 6px.
 
+## Share links: always short, always with a UTM
+
+This is the default for every page. Never hand out a bare page URL for sharing. Add a short link
+in the `redirects` list in `vercel.json` (this is an allowed edit) and share that.
+
+- Short link: `go.repvue.com/<short-name>` for the post, for example `/sdr`.
+- It redirects (`"permanent": false`) to the page with all five UTMs: `utm_source`, `utm_medium`,
+  `utm_campaign` (`<partner>_MM/DD/YYYY`, with `/` written as `%2F`), `utm_content`, `utm_term`.
+- One short link per partner and post, so attribution stays correct. Do not repoint or reuse a
+  link that has already been posted; add a new one such as `/sdr2`.
+- Check it with `curl -sI`, which sends no tracking events. Opening it in a browser counts as a
+  real visit from that partner.
+
 ## Verify after publishing
 
 Fetch the live page with a cache-busting query and confirm: expected text is present, no
@@ -42,5 +55,5 @@ Fetch the live page with a cache-busting query and confirm: expected text is pre
 ## Files
 
 - `_template/index.html`: starting point for a new page.
-- `build.sh`, `vercel.json`: build and hosting config. Do not edit unless asked.
+- `build.sh`, `vercel.json`: build and hosting config. Do not edit unless asked (short links excepted).
 - `README.md`: human overview. `CLAUDE.md`: this file, not published to the site.
