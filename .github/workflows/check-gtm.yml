@@ -1,0 +1,21 @@
+name: Check GTM snippet
+
+# Fails a pull request if any page is missing the Google Tag Manager container.
+on:
+  pull_request:
+
+jobs:
+  gtm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every index.html has both GTM snippets
+        run: |
+          missing=0
+          for f in $(find . -name index.html -not -path './.git/*' -not -path './public/*'); do
+            if ! grep -q 'googletagmanager.com/gtm.js' "$f" || ! grep -q 'googletagmanager.com/ns.html?id=GTM-5MQBMFM' "$f" || ! grep -q "'GTM-5MQBMFM'" "$f"; then
+              echo "::error file=$f::Missing the GTM-5MQBMFM snippet (head script and body noscript). Copy both from _template/index.html."
+              missing=1
+            fi
+          done
+          exit $missing

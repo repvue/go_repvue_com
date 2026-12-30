@@ -8,7 +8,8 @@ and structure when asked for a page "in the same style".
 
 1. Copy `_template/` to a folder named for the URL slug, for example `spring-promo/`.
    It is served at `go.repvue.com/spring-promo`.
-2. Edit `index.html`. Keep the Mixpanel block at the bottom of the template unchanged.
+2. Edit `index.html`. Keep the Mixpanel block at the bottom of the template unchanged, and keep the
+   Google Tag Manager snippets (one at the top of `<head>`, one `<noscript>` right after `<body>`).
 3. Work on a branch, not `main`. Vercel posts a preview URL on the branch. Check the page there
    (desktop and mobile), then merge to `main` to publish. Tracking is off on preview URLs, so test events only on the live site.
 
@@ -16,7 +17,10 @@ and structure when asked for a page "in the same style".
 
 - **Absolute asset paths.** `cleanUrls` serves `/slug` with no trailing slash, so relative paths
   break. Use `/slug/image.png`, never `image.png` or `./image.png`.
-- **Tracking.** Never remove the Mixpanel block. Put `data-track="short-name"` on every link or
+- **Tracking.** Never remove the Mixpanel block or the Google Tag Manager snippets (container
+  `GTM-5MQBMFM`, the same one www.repvue.com uses; it carries the Meta Pixel). Every `index.html`
+  must contain both. A GitHub check on pull requests fails if one is missing. A page built outside
+  `_template/` must still include them. Put `data-track="short-name"` on every link or
   button that should be counted. Events are `$mp_web_page_view` and `Landing CTA Click` in the
   User Production project (2864739), with `site = go.repvue.com` and `landing_page`.
 - **The Mixpanel token is not in this repo and must never be.** The Vercel build replaces
