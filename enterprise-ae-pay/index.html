@@ -1451,7 +1451,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       document.querySelector(".card-head h2").innerHTML = t.label + ' <span class="pill">' + n + "</span>";
       document.querySelector(".card-head .sort").textContent = view === "table" ? "Sorted by top performer earnings" : "Top performer earnings vs. median OTE";
       [].forEach.call(document.querySelectorAll(".notes p"), function (p) {
-        p.textContent = p.textContent.replace(/open (enterprise|mid-market|SMB) account executive role/, "open " + t.job + " role").replace(/% of (enterprise|mid-market|SMB) AEs/, "% of " + t.who).replace(/RepVue (Enterprise|Mid Market|SMB) Account Executive salary pages/, "RepVue " + t.role + " salary pages"); });
+        p.textContent = p.textContent.replace(/open (enterprise|mid-market|SMB) account executive role/, "open " + t.job + " role").replace(/as of Dec \d+, 2026/, "as of Dec " + (seg === "ent" ? 29 : 30) + ", 2026").replace(/% of (enterprise|mid-market|SMB) AEs/, "% of " + t.who).replace(/RepVue (Enterprise|Mid Market|SMB) Account Executive salary pages/, "RepVue " + t.role + " salary pages"); });
       document.querySelector(".small-n").hidden = !document.querySelector('.orgs[data-seg="' + seg + '"] .star');
       var f = document.querySelector('[data-track="footer-all-salaries"]'); f.href = "https://www.repvue.com/salaries/" + t.page; f.textContent = "See " + (seg === "ent" ? "enterprise AE" : t.label) + " salaries";
       [].forEach.call(document.querySelectorAll(".tog button"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === (b.dataset.set === "view" ? view : seg))); });
