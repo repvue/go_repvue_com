@@ -88,6 +88,23 @@ a{color:inherit;text-decoration:none}
  .stat strong{font-size:18px}
 }
 @media (min-width:701px){.org{padding-right:52px}}
+.toggles{background:#fff;border-radius:15px 15px 0 0;padding:14px 20px 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.toggles+.card-head{border-radius:0;box-shadow:none;padding-top:14px}
+.tog{display:inline-flex;background:#eaecef;border-radius:8px;padding:3px}
+.tog button{border:0;background:transparent;font:500 14px/1.2 soehne,"Helvetica Neue",Arial,sans-serif;color:var(--muted);padding:8px 14px;border-radius:6px;cursor:pointer}
+.tog button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tog button:focus-visible{outline:3px solid var(--blue)}
+[hidden]{display:none!important}
+.chart{background:#fff;padding:4px 12px 14px;border-top:1px solid #e1e4e8}
+.scroller{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#plot{display:block;width:100%;min-width:820px;height:auto}
+#plot text{font-family:soehne,"Helvetica Neue",Arial,sans-serif}
+#plot a:hover text{text-decoration:underline;fill:var(--blue)}
+.swipe{display:none;margin:8px 0 4px;color:var(--muted);font-size:13px}
+.legend{margin:8px 8px 0;color:var(--muted);font-size:13px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 5px 0 10px}.legend i.g{background:#00a86b;margin-left:0}.legend i.b{background:#0077cc}
+@media (max-width:860px){.swipe{display:block}}
+@media (max-width:560px){.toggles{padding:12px 14px 0}.tog button{padding:8px 11px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -108,12 +125,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main class="list">
   <div class="wrap">
+    <div class="toggles">
+      <div class="tog" role="group" aria-label="Segment"><button type="button" data-set="segment" data-v="ent" aria-pressed="true">Enterprise</button><button type="button" data-set="segment" data-v="mm" aria-pressed="false">Mid-Market</button><button type="button" data-set="segment" data-v="smb" aria-pressed="false">SMB</button></div>
+      <div class="tog" role="group" aria-label="View"><button type="button" data-set="view" data-v="table" aria-pressed="true">Table</button><button type="button" data-set="view" data-v="chart" aria-pressed="false">Chart</button></div>
+    </div>
     <div class="card-head">
       <h2>Enterprise AE <span class="pill">40</span></h2>
       <span class="sort">Sorted by top performer earnings</span>
     </div>
-    <div class="orgs">
-<a class="org" href="https://www.repvue.com/sales-jobs/view/enterprise-account-executive-31a18beb-6ad0-4ae1-9e40-bbeffb2c9a2f" data-track="job:Gongio">
+    <div class="orgs" data-seg="ent">
+<a class="org" href="https://www.repvue.com/sales-jobs/view/enterprise-account-executive-31a18beb-6ad0-4ae1-9e40-bbeffb2c9a2f" data-track="job:Gongio" data-name="Gong" data-ote="275000" data-top="1280000" data-q="62">
   <span class="ribbon">HIRING</span>
   <span class="rank">1</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/5a3qwiylwpgluv5cyz69jfznz6py?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="eager" decoding="async"></span>
@@ -124,7 +145,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>62%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/sales-jobs/view/enterprise-account-executive-77b25fc5-3f23-464e-a33a-ebcee1b6c897" data-track="job:Glean2">
+<a class="org" href="https://www.repvue.com/sales-jobs/view/enterprise-account-executive-77b25fc5-3f23-464e-a33a-ebcee1b6c897" data-track="job:Glean2" data-name="Glean" data-ote="300000" data-top="1180000" data-q="37">
   <span class="ribbon">HIRING</span>
   <span class="rank">2</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/jvwr4haouendl0v6j2rivkfk8n3c?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="eager" decoding="async"></span>
@@ -135,7 +156,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>37%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/Snowflake/salaries/enterprise-account-executive" data-track="company:Snowflake">
+<a class="org" href="https://www.repvue.com/companies/Snowflake/salaries/enterprise-account-executive" data-track="company:Snowflake" data-name="Snowflake" data-ote="320000" data-top="1110000" data-q="64">
   <span class="rank">3</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/fdjmo5qij5kz14zgz6c6pnukryoy?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="eager" decoding="async"></span>
   <span class="main"><span class="name">Snowflake</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -145,7 +166,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>64%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/sales-jobs/view/enterprise-account-executive-new-jersey-muni" data-track="job:Verkada">
+<a class="org" href="https://www.repvue.com/sales-jobs/view/enterprise-account-executive-new-jersey-muni" data-track="job:Verkada" data-name="Verkada" data-ote="260000" data-top="1100000" data-q="39">
   <span class="ribbon">HIRING</span>
   <span class="rank">4</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/cmdi9clymxinhoxiaxtlovpk7v7o?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="eager" decoding="async"></span>
@@ -156,7 +177,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>39%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/Splunk/salaries/enterprise-account-executive" data-track="company:Splunk">
+<a class="org" href="https://www.repvue.com/companies/Splunk/salaries/enterprise-account-executive" data-track="company:Splunk" data-name="Splunk" data-ote="310000" data-top="1050000" data-q="46">
   <span class="rank">5</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/7mgy5kfrjcnrawqjiuz994kfd3fr?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="eager" decoding="async"></span>
   <span class="main"><span class="name">Splunk</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -166,7 +187,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>46%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/Datadog/salaries/enterprise-account-executive" data-track="company:Datadog">
+<a class="org" href="https://www.repvue.com/companies/Datadog/salaries/enterprise-account-executive" data-track="company:Datadog" data-name="Datadog" data-ote="305000" data-top="1020000" data-q="32">
   <span class="rank">6</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/1o2j60jq7zlfwfwh5j9pk3r0swpq?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="eager" decoding="async"></span>
   <span class="main"><span class="name">Datadog</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -176,7 +197,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>32%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/sales-jobs/view/named-hunter-enterprise-account-executive-healthcare" data-track="job:Databricks">
+<a class="org" href="https://www.repvue.com/sales-jobs/view/named-hunter-enterprise-account-executive-healthcare" data-track="job:Databricks" data-name="Databricks" data-ote="315000" data-top="1020000" data-q="62">
   <span class="ribbon">HIRING</span>
   <span class="rank">7</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/itdoslncucob14glb4ioe32e4iiy?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="eager" decoding="async"></span>
@@ -187,7 +208,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>62%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/Mulesoft/salaries/enterprise-account-executive" data-track="company:Mulesoft">
+<a class="org" href="https://www.repvue.com/companies/Mulesoft/salaries/enterprise-account-executive" data-track="company:Mulesoft" data-name="MuleSoft" data-ote="325000" data-top="1010000" data-q="33">
   <span class="rank">8</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/vbuqa5zuamjyb3pyivjhjhyb79dp?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="eager" decoding="async"></span>
   <span class="main"><span class="name">MuleSoft</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -197,17 +218,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>33%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/Okta/salaries/enterprise-account-executive" data-track="company:Okta">
+<a class="org" href="https://www.repvue.com/companies/Okta/salaries/enterprise-account-executive" data-track="company:Okta" data-name="Okta" data-ote="320000" data-top="965000" data-q="51">
   <span class="rank">9</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/3504814ed1qpth362vgr2q61ga5f?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
-  <span class="main"><span class="name">Okta</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="main"><span class="name">Okta<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
   <span class="stats">
     <span class="stat"><strong>$320K</strong><small>Median OTE</small></span>
     <span class="stat top"><strong>$965K</strong><small>Top performer</small></span>
     <span class="stat"><strong>51%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/Salesforce/salaries/enterprise-account-executive" data-track="company:Salesforce">
+<a class="org" href="https://www.repvue.com/companies/Salesforce/salaries/enterprise-account-executive" data-track="company:Salesforce" data-name="Salesforce" data-ote="320000" data-top="952000" data-q="44">
   <span class="rank">10</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/nqkacy7hk1xi8bjgakz9sm06ou5m?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">Salesforce</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -217,7 +238,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>44%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/CiscoSystems/salaries/enterprise-account-executive" data-track="company:CiscoSystems">
+<a class="org" href="https://www.repvue.com/companies/CiscoSystems/salaries/enterprise-account-executive" data-track="company:CiscoSystems" data-name="Cisco" data-ote="310000" data-top="944000" data-q="62">
   <span class="rank">11</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/btz60dq77dc2gm3mwbf736p18ciw?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">Cisco</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -227,7 +248,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>62%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/SAP/salaries/enterprise-account-executive" data-track="company:SAP">
+<a class="org" href="https://www.repvue.com/companies/SAP/salaries/enterprise-account-executive" data-track="company:SAP" data-name="SAP" data-ote="306000" data-top="931000" data-q="44">
   <span class="rank">12</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/0ig0nsbyipn5y6htlycni5s71hbl?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">SAP</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -237,7 +258,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>44%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/rubrik/salaries/enterprise-account-executive" data-track="company:rubrik">
+<a class="org" href="https://www.repvue.com/companies/rubrik/salaries/enterprise-account-executive" data-track="company:rubrik" data-name="Rubrik" data-ote="305000" data-top="924000" data-q="49">
   <span class="rank">13</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/u4cl5go75hjoopwfi6efzwbhsd7h?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">Rubrik</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -247,7 +268,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>49%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/Elastic/salaries/enterprise-account-executive" data-track="company:Elastic">
+<a class="org" href="https://www.repvue.com/companies/Elastic/salaries/enterprise-account-executive" data-track="company:Elastic" data-name="Elastic" data-ote="310000" data-top="918000" data-q="42">
   <span class="rank">14</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/ix4stb8m8xbh4i8ofg2ejzzdi0aa?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">Elastic</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -257,7 +278,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>42%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/MongoDB/salaries/enterprise-account-executive" data-track="company:MongoDB">
+<a class="org" href="https://www.repvue.com/companies/MongoDB/salaries/enterprise-account-executive" data-track="company:MongoDB" data-name="MongoDB" data-ote="275000" data-top="912000" data-q="50">
   <span class="rank">15</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/jdg5zfmwdgbmxc0wzt24sjoredzx?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">MongoDB</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -267,7 +288,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>50%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/Confluent/salaries/enterprise-account-executive" data-track="company:Confluent">
+<a class="org" href="https://www.repvue.com/companies/Confluent/salaries/enterprise-account-executive" data-track="company:Confluent" data-name="Confluent" data-ote="300000" data-top="901000" data-q="49">
   <span class="rank">16</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/jubmh0yqkylqvdj78x88ku0khk6y?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">Confluent</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -277,7 +298,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>49%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/GoogleCloud/salaries/enterprise-account-executive" data-track="company:GoogleCloud">
+<a class="org" href="https://www.repvue.com/companies/GoogleCloud/salaries/enterprise-account-executive" data-track="company:GoogleCloud" data-name="Google Cloud" data-ote="330000" data-top="900000" data-q="51">
   <span class="rank">17</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/43iz1fulikso9zao731oy7wibpxo?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">Google Cloud</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -287,7 +308,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>51%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/sales-jobs/view/enterprise-account-executive-31f116c8-19a7-489b-abdf-2db5e91e22fb" data-track="job:Samsara">
+<a class="org" href="https://www.repvue.com/sales-jobs/view/enterprise-account-executive-31f116c8-19a7-489b-abdf-2db5e91e22fb" data-track="job:Samsara" data-name="Samsara" data-ote="280000" data-top="898000" data-q="47">
   <span class="ribbon">HIRING</span>
   <span class="rank">18</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/dt2i068b6p68gyx579fgup2ef20a?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
@@ -298,7 +319,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>47%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/Workday/salaries/enterprise-account-executive" data-track="company:Workday">
+<a class="org" href="https://www.repvue.com/companies/Workday/salaries/enterprise-account-executive" data-track="company:Workday" data-name="Workday" data-ote="315000" data-top="864000" data-q="35">
   <span class="rank">19</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/6wz0zjfobdm9y8l770r9tz3uu5mt?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">Workday</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -308,7 +329,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>35%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/IBM/salaries/enterprise-account-executive" data-track="company:IBM">
+<a class="org" href="https://www.repvue.com/companies/IBM/salaries/enterprise-account-executive" data-track="company:IBM" data-name="IBM" data-ote="270000" data-top="862000" data-q="53">
   <span class="rank">20</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/6phaxl34l9677h17816jcwvmxcsn?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">IBM</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -318,7 +339,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>53%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/SailPoint/salaries/enterprise-account-executive" data-track="company:SailPoint">
+<a class="org" href="https://www.repvue.com/companies/SailPoint/salaries/enterprise-account-executive" data-track="company:SailPoint" data-name="SailPoint" data-ote="290000" data-top="836000" data-q="31">
   <span class="rank">21</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/ltutuhz7o1n1uclac21qg4f0uydl?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">SailPoint</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -328,7 +349,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>31%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/sales-jobs/view/enterprise-account-executive-ab7ded34-e4ed-4b44-ac19-280ac38a0b13" data-track="job:Qualtrics">
+<a class="org" href="https://www.repvue.com/sales-jobs/view/enterprise-account-executive-ab7ded34-e4ed-4b44-ac19-280ac38a0b13" data-track="job:Qualtrics" data-name="Qualtrics" data-ote="275000" data-top="825000" data-q="24">
   <span class="ribbon">HIRING</span>
   <span class="rank">22</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/goz0omuylo72x4f55ll12bjeewxy?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
@@ -339,7 +360,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>24%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/PaloAltoNetworks/salaries/enterprise-account-executive" data-track="company:PaloAltoNetworks">
+<a class="org" href="https://www.repvue.com/companies/PaloAltoNetworks/salaries/enterprise-account-executive" data-track="company:PaloAltoNetworks" data-name="Palo Alto Networks" data-ote="330000" data-top="793000" data-q="47">
   <span class="rank">23</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/zo0xq1gyyexveklyfi0u8q5dmxz4?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">Palo Alto Networks</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -349,7 +370,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>47%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/ServiceNow/salaries/enterprise-account-executive" data-track="company:ServiceNow">
+<a class="org" href="https://www.repvue.com/companies/ServiceNow/salaries/enterprise-account-executive" data-track="company:ServiceNow" data-name="ServiceNow" data-ote="330000" data-top="785000" data-q="45">
   <span class="rank">24</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/qtr3xxlt1z3wbfyyye6iu3k3nfuq?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">ServiceNow</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -359,7 +380,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>45%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/Oracle/salaries/enterprise-account-executive" data-track="company:Oracle">
+<a class="org" href="https://www.repvue.com/companies/Oracle/salaries/enterprise-account-executive" data-track="company:Oracle" data-name="Oracle" data-ote="270000" data-top="764000" data-q="34">
   <span class="rank">25</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/ytueo1t6erh8kbwut0vroczcy82a?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">Oracle</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -369,7 +390,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>34%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/Alteryx/salaries/enterprise-account-executive" data-track="company:Alteryx">
+<a class="org" href="https://www.repvue.com/companies/Alteryx/salaries/enterprise-account-executive" data-track="company:Alteryx" data-name="Alteryx" data-ote="295000" data-top="738000" data-q="36">
   <span class="rank">26</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/krwjdojhyodt1ksiudjfhhxcd1fs?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">Alteryx</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -379,7 +400,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>36%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/Atlassian/salaries/enterprise-account-executive" data-track="company:Atlassian">
+<a class="org" href="https://www.repvue.com/companies/Atlassian/salaries/enterprise-account-executive" data-track="company:Atlassian" data-name="Atlassian" data-ote="310000" data-top="729000" data-q="55">
   <span class="rank">27</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/6wck00hl5tlecev4r2xs5yjhi3ml?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">Atlassian</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -389,7 +410,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>55%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/sales-jobs/view/enterprise-account-executive-857192d3-49a5-4448-97d9-a9f749730f9a" data-track="job:Motive">
+<a class="org" href="https://www.repvue.com/sales-jobs/view/enterprise-account-executive-857192d3-49a5-4448-97d9-a9f749730f9a" data-track="job:Motive" data-name="Motive" data-ote="300000" data-top="728000" data-q="34">
   <span class="ribbon">HIRING</span>
   <span class="rank">28</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/08321y6oboes0zcladcw498sv7vu?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
@@ -400,7 +421,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>34%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/Fortinet/salaries/enterprise-account-executive" data-track="company:Fortinet">
+<a class="org" href="https://www.repvue.com/companies/Fortinet/salaries/enterprise-account-executive" data-track="company:Fortinet" data-name="Fortinet" data-ote="305000" data-top="704000" data-q="31">
   <span class="rank">29</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/hv56xuerc6q7hh65ytnpkpoeedzx?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">Fortinet</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -410,7 +431,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>31%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/Microsoft/salaries/enterprise-account-executive" data-track="company:Microsoft">
+<a class="org" href="https://www.repvue.com/companies/Microsoft/salaries/enterprise-account-executive" data-track="company:Microsoft" data-name="Microsoft" data-ote="300000" data-top="679000" data-q="57">
   <span class="rank">30</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/q7laxgyob65xfrpxpsz01xalfjsb?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">Microsoft</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -420,7 +441,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>57%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/Adobe/salaries/enterprise-account-executive" data-track="company:Adobe">
+<a class="org" href="https://www.repvue.com/companies/Adobe/salaries/enterprise-account-executive" data-track="company:Adobe" data-name="Adobe" data-ote="335000" data-top="670000" data-q="35">
   <span class="rank">31</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/a0n46rzm08yorlk5vvicb9n82uai?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">Adobe</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -430,17 +451,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>35%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/Auditboard/salaries/enterprise-account-executive" data-track="company:Auditboard">
+<a class="org" href="https://www.repvue.com/companies/Auditboard/salaries/enterprise-account-executive" data-track="company:Auditboard" data-name="Optro" data-ote="300000" data-top="624000" data-q="39">
   <span class="rank">32</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/shqjtjy3ks0tsfydl1iyersyxwz5?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
-  <span class="main"><span class="name">Optro</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="main"><span class="name">Optro<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
   <span class="stats">
     <span class="stat"><strong>$300K</strong><small>Median OTE</small></span>
     <span class="stat top"><strong>$624K</strong><small>Top performer</small></span>
     <span class="stat"><strong>39%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/Amazonwebservices/salaries/enterprise-account-executive" data-track="company:Amazonwebservices">
+<a class="org" href="https://www.repvue.com/companies/Amazonwebservices/salaries/enterprise-account-executive" data-track="company:Amazonwebservices" data-name="AWS" data-ote="281000" data-top="603000" data-q="64">
   <span class="rank">33</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/i2okpgr8fq8r7v7hfusv6phg53dj?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">AWS</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -450,7 +471,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>64%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/Hubspot/salaries/enterprise-account-executive" data-track="company:Hubspot">
+<a class="org" href="https://www.repvue.com/companies/Hubspot/salaries/enterprise-account-executive" data-track="company:Hubspot" data-name="HubSpot" data-ote="265000" data-top="598000" data-q="43">
   <span class="rank">34</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/rfgop3net9j6j3fuskkpbz7xxml2?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">HubSpot</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -460,7 +481,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>43%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/AlphaSense/salaries/enterprise-account-executive" data-track="company:AlphaSense">
+<a class="org" href="https://www.repvue.com/companies/AlphaSense/salaries/enterprise-account-executive" data-track="company:AlphaSense" data-name="AlphaSense" data-ote="280000" data-top="569000" data-q="57">
   <span class="rank">35</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/y36cw5yj12w05jbcg8qvms0fiqgq?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">AlphaSense</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -470,7 +491,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>57%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/sales-jobs/view/enterprise-account-executive-new-austin-texas-united-states" data-track="job:6sense">
+<a class="org" href="https://www.repvue.com/sales-jobs/view/enterprise-account-executive-new-austin-texas-united-states" data-track="job:6sense" data-name="6sense" data-ote="300000" data-top="537000" data-q="29">
   <span class="ribbon">HIRING</span>
   <span class="rank">36</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/o5v6s2e5cmbzj7a72ufjhfz7h8n3?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
@@ -481,7 +502,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>29%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/Gartner/salaries/enterprise-account-executive" data-track="company:Gartner">
+<a class="org" href="https://www.repvue.com/companies/Gartner/salaries/enterprise-account-executive" data-track="company:Gartner" data-name="Gartner" data-ote="220000" data-top="528000" data-q="47">
   <span class="rank">37</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/7241ukmha3uk0lkv3zcfwr5ytlgt?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">Gartner</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -491,7 +512,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>47%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/Smartsheet/salaries/enterprise-account-executive" data-track="company:Smartsheet">
+<a class="org" href="https://www.repvue.com/companies/Smartsheet/salaries/enterprise-account-executive" data-track="company:Smartsheet" data-name="Smartsheet" data-ote="220000" data-top="521000" data-q="40">
   <span class="rank">38</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/iu2vpy72wjvmyb11qc0rlmzqvr2s?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">Smartsheet</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -501,7 +522,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>40%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/LinkedIn/salaries/enterprise-account-executive" data-track="company:LinkedIn">
+<a class="org" href="https://www.repvue.com/companies/LinkedIn/salaries/enterprise-account-executive" data-track="company:LinkedIn" data-name="LinkedIn" data-ote="240000" data-top="446000" data-q="47">
   <span class="rank">39</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/wopo5hoen8y6jwrwltyz77fexn83?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">LinkedIn</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -511,7 +532,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span class="stat"><strong>47%</strong><small>Hit quota</small></span>
   </span>
 </a>
-<a class="org" href="https://www.repvue.com/companies/DellTechnologies/salaries/enterprise-account-executive" data-track="company:DellTechnologies">
+<a class="org" href="https://www.repvue.com/companies/DellTechnologies/salaries/enterprise-account-executive" data-track="company:DellTechnologies" data-name="Dell" data-ote="220000" data-top="428000" data-q="48">
   <span class="rank">40</span>
   <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/8akhvifvmj1ihc94isgs2bih3v02?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
   <span class="main"><span class="name">Dell</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
@@ -522,7 +543,807 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </span>
 </a>
     </div>
+    <div class="orgs" data-seg="mm" hidden>
+<a class="org" href="https://www.repvue.com/companies/SAP/salaries/mid-market-account-executive" data-track="company:SAP:mm" data-name="SAP" data-ote="220000" data-top="861764" data-q="41">
+  <span class="rank">1</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/0ig0nsbyipn5y6htlycni5s71hbl?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">SAP<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$220K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$862K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>41%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/GoogleCloud/salaries/mid-market-account-executive" data-track="company:GoogleCloud:mm" data-name="Google Cloud" data-ote="255000" data-top="780000" data-q="68">
+  <span class="rank">2</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/43iz1fulikso9zao731oy7wibpxo?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Google Cloud<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$255K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$780K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>68%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Mulesoft/salaries/mid-market-account-executive" data-track="company:Mulesoft:mm" data-name="MuleSoft" data-ote="260000" data-top="765454" data-q="32">
+  <span class="rank">3</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/vbuqa5zuamjyb3pyivjhjhyb79dp?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">MuleSoft</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$260K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$765K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>32%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Databricks/salaries/mid-market-account-executive" data-track="company:Databricks:mm" data-name="Databricks" data-ote="180000" data-top="765000" data-q="61">
+  <span class="rank">4</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/itdoslncucob14glb4ioe32e4iiy?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Databricks<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$180K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$765K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>61%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Workday/salaries/mid-market-account-executive" data-track="company:Workday:mm" data-name="Workday" data-ote="300000" data-top="707142" data-q="35">
+  <span class="rank">5</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/6wz0zjfobdm9y8l770r9tz3uu5mt?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Workday</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$300K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$707K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>35%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Okta/salaries/mid-market-account-executive" data-track="company:Okta:mm" data-name="Okta" data-ote="230000" data-top="665185" data-q="44">
+  <span class="rank">6</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/3504814ed1qpth362vgr2q61ga5f?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Okta<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$230K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$665K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>44%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Salesforce/salaries/mid-market-account-executive" data-track="company:Salesforce:mm" data-name="Salesforce" data-ote="220000" data-top="620678" data-q="40">
+  <span class="rank">7</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/nqkacy7hk1xi8bjgakz9sm06ou5m?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Salesforce</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$220K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$621K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>40%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Snowflake/salaries/mid-market-account-executive" data-track="company:Snowflake:mm" data-name="Snowflake" data-ote="205000" data-top="598888" data-q="60">
+  <span class="rank">8</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/fdjmo5qij5kz14zgz6c6pnukryoy?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Snowflake<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$205K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$599K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>60%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Confluent/salaries/mid-market-account-executive" data-track="company:Confluent:mm" data-name="Confluent" data-ote="180000" data-top="575000" data-q="48">
+  <span class="rank">9</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/jubmh0yqkylqvdj78x88ku0khk6y?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Confluent<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$180K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$575K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>48%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/IBM/salaries/mid-market-account-executive" data-track="company:IBM:mm" data-name="IBM" data-ote="170000" data-top="568295" data-q="48">
+  <span class="rank">10</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/6phaxl34l9677h17816jcwvmxcsn?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">IBM</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$170K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$568K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>48%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Oracle/salaries/mid-market-account-executive" data-track="company:Oracle:mm" data-name="Oracle" data-ote="180000" data-top="568113" data-q="35">
+  <span class="rank">11</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/ytueo1t6erh8kbwut0vroczcy82a?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Oracle</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$180K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$568K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>35%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/sales-jobs/view/mid-market-account-executive-3143694f-55ef-4af8-bff6-694f9d26129e" data-track="job:Gongio:mm" data-name="Gong" data-ote="185000" data-top="564367" data-q="57">
+  <span class="ribbon">HIRING</span>
+  <span class="rank">12</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/5a3qwiylwpgluv5cyz69jfznz6py?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Gong</span><span class="go">View open role <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$185K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$564K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>57%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Microsoft/salaries/mid-market-account-executive" data-track="company:Microsoft:mm" data-name="Microsoft" data-ote="230000" data-top="551071" data-q="56">
+  <span class="rank">13</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/q7laxgyob65xfrpxpsz01xalfjsb?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Microsoft<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$230K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$551K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>56%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Amazonwebservices/salaries/mid-market-account-executive" data-track="company:Amazonwebservices:mm" data-name="AWS" data-ote="220000" data-top="535113" data-q="62">
+  <span class="rank">14</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/i2okpgr8fq8r7v7hfusv6phg53dj?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">AWS</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$220K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$535K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>62%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Elastic/salaries/mid-market-account-executive" data-track="company:Elastic:mm" data-name="Elastic" data-ote="180000" data-top="508409" data-q="49">
+  <span class="rank">15</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/ix4stb8m8xbh4i8ofg2ejzzdi0aa?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Elastic</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$180K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$508K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>49%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/6sense/salaries/mid-market-account-executive" data-track="company:6sense:mm" data-name="6sense" data-ote="150000" data-top="490000" data-q="28">
+  <span class="rank">16</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/o5v6s2e5cmbzj7a72ufjhfz7h8n3?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">6sense<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$150K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$490K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>28%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Glean2/salaries/mid-market-account-executive" data-track="company:Glean2:mm" data-name="Glean" data-ote="230000" data-top="484166" data-q="47">
+  <span class="rank">17</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/jvwr4haouendl0v6j2rivkfk8n3c?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Glean<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$230K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$484K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>47%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Datadog/salaries/mid-market-account-executive" data-track="company:Datadog:mm" data-name="Datadog" data-ote="180000" data-top="463103" data-q="27">
+  <span class="rank">18</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/1o2j60jq7zlfwfwh5j9pk3r0swpq?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Datadog<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$180K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$463K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>27%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/PaloAltoNetworks/salaries/mid-market-account-executive" data-track="company:PaloAltoNetworks:mm" data-name="Palo Alto Networks" data-ote="185000" data-top="462375" data-q="58">
+  <span class="rank">19</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/zo0xq1gyyexveklyfi0u8q5dmxz4?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Palo Alto Networks<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$185K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$462K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>58%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Adobe/salaries/mid-market-account-executive" data-track="company:Adobe:mm" data-name="Adobe" data-ote="260122" data-top="455882" data-q="35">
+  <span class="rank">20</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/a0n46rzm08yorlk5vvicb9n82uai?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Adobe<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$260K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$456K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>35%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/ServiceNow/salaries/mid-market-account-executive" data-track="company:ServiceNow:mm" data-name="ServiceNow" data-ote="160000" data-top="452350" data-q="50">
+  <span class="rank">21</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/qtr3xxlt1z3wbfyyye6iu3k3nfuq?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">ServiceNow</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$160K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$452K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>50%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Atlassian/salaries/mid-market-account-executive" data-track="company:Atlassian:mm" data-name="Atlassian" data-ote="240000" data-top="444500" data-q="47">
+  <span class="rank">22</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/6wck00hl5tlecev4r2xs5yjhi3ml?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Atlassian<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$240K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$444K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>47%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Splunk/salaries/mid-market-account-executive" data-track="company:Splunk:mm" data-name="Splunk" data-ote="165000" data-top="444418" data-q="32">
+  <span class="rank">23</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/7mgy5kfrjcnrawqjiuz994kfd3fr?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Splunk</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$165K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$444K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>32%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/AlphaSense/salaries/mid-market-account-executive" data-track="company:AlphaSense:mm" data-name="AlphaSense" data-ote="240000" data-top="430434" data-q="46">
+  <span class="rank">24</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/y36cw5yj12w05jbcg8qvms0fiqgq?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">AlphaSense</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$240K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$430K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>46%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Fortinet/salaries/mid-market-account-executive" data-track="company:Fortinet:mm" data-name="Fortinet" data-ote="190000" data-top="426714" data-q="36">
+  <span class="rank">25</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/hv56xuerc6q7hh65ytnpkpoeedzx?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Fortinet<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$190K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$427K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>36%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Hubspot/salaries/mid-market-account-executive" data-track="company:Hubspot:mm" data-name="HubSpot" data-ote="198000" data-top="422394" data-q="41">
+  <span class="rank">26</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/rfgop3net9j6j3fuskkpbz7xxml2?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">HubSpot</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$198K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$422K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>41%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/LinkedIn/salaries/mid-market-account-executive" data-track="company:LinkedIn:mm" data-name="LinkedIn" data-ote="180000" data-top="420873" data-q="48">
+  <span class="rank">27</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/wopo5hoen8y6jwrwltyz77fexn83?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">LinkedIn</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$180K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$421K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>48%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/SailPoint/salaries/mid-market-account-executive" data-track="company:SailPoint:mm" data-name="SailPoint" data-ote="170000" data-top="391428" data-q="46">
+  <span class="rank">28</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/ltutuhz7o1n1uclac21qg4f0uydl?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">SailPoint<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$170K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$391K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>46%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/MongoDB/salaries/mid-market-account-executive" data-track="company:MongoDB:mm" data-name="MongoDB" data-ote="100000" data-top="390263" data-q="57">
+  <span class="rank">29</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/jdg5zfmwdgbmxc0wzt24sjoredzx?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">MongoDB<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$100K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$390K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>57%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Verkada/salaries/mid-market-account-executive" data-track="company:Verkada:mm" data-name="Verkada" data-ote="150000" data-top="382666" data-q="45">
+  <span class="rank">30</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/cmdi9clymxinhoxiaxtlovpk7v7o?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Verkada</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$150K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$383K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>45%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/sales-jobs/view/account-executive-mid-market-midwest-8cc20669-4509-4a2b-a562-2fb8fd5909ee" data-track="job:Samsara:mm" data-name="Samsara" data-ote="165000" data-top="337861" data-q="55">
+  <span class="ribbon">HIRING</span>
+  <span class="rank">31</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/dt2i068b6p68gyx579fgup2ef20a?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Samsara</span><span class="go">View open role <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$165K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$338K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>55%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Gartner/salaries/mid-market-account-executive" data-track="company:Gartner:mm" data-name="Gartner" data-ote="125000" data-top="335263" data-q="47">
+  <span class="rank">32</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/7241ukmha3uk0lkv3zcfwr5ytlgt?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Gartner</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$125K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$335K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>47%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/CiscoSystems/salaries/mid-market-account-executive" data-track="company:CiscoSystems:mm" data-name="Cisco" data-ote="175000" data-top="332173" data-q="53">
+  <span class="rank">33</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/btz60dq77dc2gm3mwbf736p18ciw?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Cisco<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$175K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$332K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>53%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Auditboard/salaries/mid-market-account-executive" data-track="company:Auditboard:mm" data-name="Optro" data-ote="220000" data-top="325000" data-q="35">
+  <span class="rank">34</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/shqjtjy3ks0tsfydl1iyersyxwz5?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Optro<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$220K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$325K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>35%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/rubrik/salaries/mid-market-account-executive" data-track="company:rubrik:mm" data-name="Rubrik" data-ote="165000" data-top="323703" data-q="46">
+  <span class="rank">35</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/u4cl5go75hjoopwfi6efzwbhsd7h?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Rubrik<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$165K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$324K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>46%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/sales-jobs/view/account-executive-higher-education-mid-market-2513a924-bc37-4d52-aceb-b10f6da48ecf" data-track="job:Qualtrics:mm" data-name="Qualtrics" data-ote="165000" data-top="318552" data-q="30">
+  <span class="ribbon">HIRING</span>
+  <span class="rank">36</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/goz0omuylo72x4f55ll12bjeewxy?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Qualtrics</span><span class="go">View open role <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$165K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$319K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>30%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/sales-jobs/view/mid-market-account-executive-433a1db3-687b-45f5-aa1c-8d269a13c09b" data-track="job:Motive:mm" data-name="Motive" data-ote="142000" data-top="293240" data-q="43">
+  <span class="ribbon">HIRING</span>
+  <span class="rank">37</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/08321y6oboes0zcladcw498sv7vu?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Motive</span><span class="go">View open role <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$142K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$293K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>43%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Smartsheet/salaries/mid-market-account-executive" data-track="company:Smartsheet:mm" data-name="Smartsheet" data-ote="165000" data-top="253030" data-q="42">
+  <span class="rank">38</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/iu2vpy72wjvmyb11qc0rlmzqvr2s?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Smartsheet<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$165K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$253K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>42%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/DellTechnologies/salaries/mid-market-account-executive" data-track="company:DellTechnologies:mm" data-name="Dell" data-ote="100000" data-top="239487" data-q="49">
+  <span class="rank">39</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/8akhvifvmj1ihc94isgs2bih3v02?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Dell<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$100K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$239K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>49%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Alteryx/salaries/mid-market-account-executive" data-track="company:Alteryx:mm" data-name="Alteryx" data-ote="140000" data-top="205000" data-q="25">
+  <span class="rank">40</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/krwjdojhyodt1ksiudjfhhxcd1fs?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Alteryx<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$140K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$205K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>25%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+    </div>
+    <div class="orgs" data-seg="smb" hidden>
+<a class="org" href="https://www.repvue.com/companies/Elastic/salaries/smb-account-executive" data-track="company:Elastic:smb" data-name="Elastic" data-ote="190000" data-top="754444" data-q="42">
+  <span class="rank">1</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/ix4stb8m8xbh4i8ofg2ejzzdi0aa?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Elastic<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$190K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$754K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>42%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/SAP/salaries/smb-account-executive" data-track="company:SAP:smb" data-name="SAP" data-ote="280000" data-top="746000" data-q="45">
+  <span class="rank">2</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/0ig0nsbyipn5y6htlycni5s71hbl?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">SAP<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$280K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$746K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>45%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Workday/salaries/smb-account-executive" data-track="company:Workday:smb" data-name="Workday" data-ote="240000" data-top="701333" data-q="28">
+  <span class="rank">3</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/6wz0zjfobdm9y8l770r9tz3uu5mt?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Workday<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$240K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$701K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>28%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Databricks/salaries/smb-account-executive" data-track="company:Databricks:smb" data-name="Databricks" data-ote="150000" data-top="658181" data-q="62">
+  <span class="rank">4</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/itdoslncucob14glb4ioe32e4iiy?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Databricks<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$150K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$658K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>62%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/IBM/salaries/smb-account-executive" data-track="company:IBM:smb" data-name="IBM" data-ote="155000" data-top="624545" data-q="41">
+  <span class="rank">5</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/6phaxl34l9677h17816jcwvmxcsn?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">IBM<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$155K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$625K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>41%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Oracle/salaries/smb-account-executive" data-track="company:Oracle:smb" data-name="Oracle" data-ote="160000" data-top="580416" data-q="40">
+  <span class="rank">6</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/ytueo1t6erh8kbwut0vroczcy82a?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Oracle<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$160K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$580K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>40%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/AlphaSense/salaries/smb-account-executive" data-track="company:AlphaSense:smb" data-name="AlphaSense" data-ote="160000" data-top="536000" data-q="32">
+  <span class="rank">7</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/y36cw5yj12w05jbcg8qvms0fiqgq?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">AlphaSense<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$160K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$536K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>32%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Microsoft/salaries/smb-account-executive" data-track="company:Microsoft:smb" data-name="Microsoft" data-ote="270000" data-top="514000" data-q="52">
+  <span class="rank">8</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/q7laxgyob65xfrpxpsz01xalfjsb?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Microsoft<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$270K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$514K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>52%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Amazonwebservices/salaries/smb-account-executive" data-track="company:Amazonwebservices:smb" data-name="AWS" data-ote="210000" data-top="508478" data-q="68">
+  <span class="rank">9</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/i2okpgr8fq8r7v7hfusv6phg53dj?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">AWS</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$210K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$508K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>68%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Adobe/salaries/smb-account-executive" data-track="company:Adobe:smb" data-name="Adobe" data-ote="135000" data-top="474000" data-q="48">
+  <span class="rank">10</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/a0n46rzm08yorlk5vvicb9n82uai?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Adobe<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$135K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$474K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>48%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Mulesoft/salaries/smb-account-executive" data-track="company:Mulesoft:smb" data-name="MuleSoft" data-ote="170000" data-top="453777" data-q="31">
+  <span class="rank">11</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/vbuqa5zuamjyb3pyivjhjhyb79dp?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">MuleSoft</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$170K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$454K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>31%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Confluent/salaries/smb-account-executive" data-track="company:Confluent:smb" data-name="Confluent" data-ote="150000" data-top="428000" data-q="49">
+  <span class="rank">12</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/jubmh0yqkylqvdj78x88ku0khk6y?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Confluent<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$150K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$428K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>49%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Salesforce/salaries/smb-account-executive" data-track="company:Salesforce:smb" data-name="Salesforce" data-ote="165000" data-top="424253" data-q="37">
+  <span class="rank">13</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/nqkacy7hk1xi8bjgakz9sm06ou5m?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Salesforce</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$165K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$424K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>37%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Atlassian/salaries/smb-account-executive" data-track="company:Atlassian:smb" data-name="Atlassian" data-ote="165000" data-top="417500" data-q="63">
+  <span class="rank">14</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/6wck00hl5tlecev4r2xs5yjhi3ml?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Atlassian<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$165K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$418K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>63%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Snowflake/salaries/smb-account-executive" data-track="company:Snowflake:smb" data-name="Snowflake" data-ote="190000" data-top="410000" data-q="61">
+  <span class="rank">15</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/fdjmo5qij5kz14zgz6c6pnukryoy?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Snowflake<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$190K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$410K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>61%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Gartner/salaries/smb-account-executive" data-track="company:Gartner:smb" data-name="Gartner" data-ote="125000" data-top="396818" data-q="41">
+  <span class="rank">16</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/7241ukmha3uk0lkv3zcfwr5ytlgt?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Gartner<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$125K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$397K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>41%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Qualtrics/salaries/smb-account-executive" data-track="company:Qualtrics:smb" data-name="Qualtrics" data-ote="160000" data-top="378000" data-q="42">
+  <span class="rank">17</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/goz0omuylo72x4f55ll12bjeewxy?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Qualtrics<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$160K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$378K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>42%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Verkada/salaries/smb-account-executive" data-track="company:Verkada:smb" data-name="Verkada" data-ote="115000" data-top="375000" data-q="40">
+  <span class="rank">18</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/cmdi9clymxinhoxiaxtlovpk7v7o?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Verkada<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$115K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$375K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>40%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Okta/salaries/smb-account-executive" data-track="company:Okta:smb" data-name="Okta" data-ote="155000" data-top="365178" data-q="46">
+  <span class="rank">19</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/3504814ed1qpth362vgr2q61ga5f?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Okta<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$155K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$365K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>46%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/ServiceNow/salaries/smb-account-executive" data-track="company:ServiceNow:smb" data-name="ServiceNow" data-ote="140000" data-top="352000" data-q="48">
+  <span class="rank">20</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/qtr3xxlt1z3wbfyyye6iu3k3nfuq?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">ServiceNow<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$140K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$352K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>48%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Splunk/salaries/smb-account-executive" data-track="company:Splunk:smb" data-name="Splunk" data-ote="130000" data-top="314400" data-q="38">
+  <span class="rank">21</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/7mgy5kfrjcnrawqjiuz994kfd3fr?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Splunk<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$130K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$314K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>38%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Gongio/salaries/smb-account-executive" data-track="company:Gongio:smb" data-name="Gong" data-ote="130000" data-top="308181" data-q="54">
+  <span class="rank">22</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/5a3qwiylwpgluv5cyz69jfznz6py?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Gong<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$130K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$308K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>54%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/GoogleCloud/salaries/smb-account-executive" data-track="company:GoogleCloud:smb" data-name="Google Cloud" data-ote="180000" data-top="302500" data-q="76">
+  <span class="rank">23</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/43iz1fulikso9zao731oy7wibpxo?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Google Cloud<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$180K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$302K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>76%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/rubrik/salaries/smb-account-executive" data-track="company:rubrik:smb" data-name="Rubrik" data-ote="125000" data-top="300909" data-q="28">
+  <span class="rank">24</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/u4cl5go75hjoopwfi6efzwbhsd7h?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Rubrik<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$125K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$301K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>28%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/CiscoSystems/salaries/smb-account-executive" data-track="company:CiscoSystems:smb" data-name="Cisco" data-ote="140000" data-top="278888" data-q="62">
+  <span class="rank">25</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/btz60dq77dc2gm3mwbf736p18ciw?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Cisco<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$140K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$279K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>62%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Hubspot/salaries/smb-account-executive" data-track="company:Hubspot:smb" data-name="HubSpot" data-ote="154000" data-top="278808" data-q="37">
+  <span class="rank">26</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/rfgop3net9j6j3fuskkpbz7xxml2?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">HubSpot</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$154K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$279K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>37%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Samsara/salaries/smb-account-executive" data-track="company:Samsara:smb" data-name="Samsara" data-ote="130000" data-top="273943" data-q="57">
+  <span class="rank">27</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/dt2i068b6p68gyx579fgup2ef20a?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Samsara</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$130K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$274K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>57%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/LinkedIn/salaries/smb-account-executive" data-track="company:LinkedIn:smb" data-name="LinkedIn" data-ote="150000" data-top="271014" data-q="48">
+  <span class="rank">28</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/wopo5hoen8y6jwrwltyz77fexn83?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">LinkedIn</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$150K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$271K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>48%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Datadog/salaries/smb-account-executive" data-track="company:Datadog:smb" data-name="Datadog" data-ote="125000" data-top="268303" data-q="24">
+  <span class="rank">29</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/1o2j60jq7zlfwfwh5j9pk3r0swpq?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Datadog</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$125K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$268K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>24%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/SailPoint/salaries/smb-account-executive" data-track="company:SailPoint:smb" data-name="SailPoint" data-ote="160000" data-top="258000" data-q="20">
+  <span class="rank">30</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/ltutuhz7o1n1uclac21qg4f0uydl?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">SailPoint<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$160K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$258K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>20%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/PaloAltoNetworks/salaries/smb-account-executive" data-track="company:PaloAltoNetworks:smb" data-name="Palo Alto Networks" data-ote="145000" data-top="254000" data-q="67">
+  <span class="rank">31</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/zo0xq1gyyexveklyfi0u8q5dmxz4?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Palo Alto Networks<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$145K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$254K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>67%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Smartsheet/salaries/smb-account-executive" data-track="company:Smartsheet:smb" data-name="Smartsheet" data-ote="150000" data-top="245000" data-q="62">
+  <span class="rank">32</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/iu2vpy72wjvmyb11qc0rlmzqvr2s?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Smartsheet<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$150K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$245K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>62%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Glean2/salaries/smb-account-executive" data-track="company:Glean2:smb" data-name="Glean" data-ote="150000" data-top="230000" data-q="60">
+  <span class="rank">33</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/jvwr4haouendl0v6j2rivkfk8n3c?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Glean<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$150K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$230K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>60%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Motive/salaries/smb-account-executive" data-track="company:Motive:smb" data-name="Motive" data-ote="85000" data-top="230000" data-q="48">
+  <span class="rank">34</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/08321y6oboes0zcladcw498sv7vu?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Motive<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$85K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$230K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>48%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/DellTechnologies/salaries/smb-account-executive" data-track="company:DellTechnologies:smb" data-name="Dell" data-ote="70000" data-top="227155" data-q="50">
+  <span class="rank">35</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/8akhvifvmj1ihc94isgs2bih3v02?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Dell</span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$70K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$227K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>50%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Fortinet/salaries/smb-account-executive" data-track="company:Fortinet:smb" data-name="Fortinet" data-ote="135000" data-top="222592" data-q="48">
+  <span class="rank">36</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/hv56xuerc6q7hh65ytnpkpoeedzx?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Fortinet<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$135K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$223K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>48%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/MongoDB/salaries/smb-account-executive" data-track="company:MongoDB:smb" data-name="MongoDB" data-ote="100000" data-top="218000" data-q="68">
+  <span class="rank">37</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/jdg5zfmwdgbmxc0wzt24sjoredzx?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">MongoDB<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$100K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$218K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>68%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/6sense/salaries/smb-account-executive" data-track="company:6sense:smb" data-name="6sense" data-ote="150000" data-top="202000" data-q="24">
+  <span class="rank">38</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/o5v6s2e5cmbzj7a72ufjhfz7h8n3?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">6sense<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$150K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$202K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>24%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+<a class="org" href="https://www.repvue.com/companies/Alteryx/salaries/smb-account-executive" data-track="company:Alteryx:smb" data-name="Alteryx" data-ote="120000" data-top="173000" data-q="26">
+  <span class="rank">39</span>
+  <span class="logo"><img src="https://ik.imagekit.io/nzy3aotss/repvue-production/krwjdojhyodt1ksiudjfhhxcd1fs?tr=w-120,q-80,c-at_max,f-auto" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+  <span class="main"><span class="name">Alteryx<span class="star" title="Fewer than 40 ratings">*</span></span><span class="go">View salary data <span aria-hidden="true">&rarr;</span></span></span>
+  <span class="stats">
+    <span class="stat"><strong>$120K</strong><small>Median OTE</small></span>
+    <span class="stat top"><strong>$173K</strong><small>Top performer</small></span>
+    <span class="stat"><strong>26%</strong><small>Hit quota</small></span>
+  </span>
+</a>
+    </div>
+    <div class="chart" id="chart" hidden><p class="swipe">Swipe sideways to see the whole chart.</p><div class="scroller"><svg id="plot" role="img" aria-label="Top performer earnings against median OTE"></svg></div><p class="legend"><i class="g"></i>Top performer earns 4x OTE or more <i class="b"></i>Under 4x &nbsp; (%) = share of reps hitting quota. Tap a company to open it.</p></div>
     <div class="notes">
+      <p class="small-n">* Fewer than 40 RepVue ratings for this role. Treat as a rough read.</p>
       <p>Median OTE = median on-target earnings (pay at 100% of quota).</p>
       <p>Top performer = what a top performer can earn in the role.</p>
       <p>Hit quota = % of enterprise AEs who typically hit their quota.</p>
@@ -556,6 +1377,99 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         href: el.getAttribute("href") || null
       }, { transport: "sendBeacon" });
     });
+  </script>
+
+  <script>
+  (function () {
+    var seg = "ent", view = "table";
+    var T = { ent: { label: "Enterprise AE", h: "Enterprise AE", who: "enterprise AEs", page: "enterprise-account-executive", role: "Enterprise Account Executive", job: "enterprise account executive" },
+              mm: { label: "Mid-Market AE", h: "Mid-Market AE", who: "mid-market AEs", page: "mid-market-account-executive", role: "Mid Market Account Executive", job: "mid-market account executive" },
+              smb: { label: "SMB AE", h: "SMB AE", who: "SMB AEs", page: "smb-account-executive", role: "SMB Account Executive", job: "SMB account executive" } };
+    var NS = "http://www.w3.org/2000/svg", svg = document.getElementById("plot");
+    function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+    function txt(p, x, y, s, a) { var t = el("text", Object.assign({ x: x, y: y, "font-size": 11, fill: "#001927" }, a || {}), p); t.textContent = s; return t; }
+    function money(v) { return v >= 1e6 ? "$" + (v / 1e6).toFixed(2).replace(/0$/, "") + "M" : "$" + Math.round(v / 1000) + "K"; }
+    function step(range, n) { var s = [10000, 20000, 25000, 50000, 100000, 200000, 250000, 500000]; for (var i = 0; i < s.length; i++) if (range / s[i] <= n) return s[i]; return 500000; }
+    function draw() {
+      var rows = [].map.call(document.querySelectorAll('.orgs[data-seg="' + seg + '"] .org'), function (a) {
+        return { name: a.dataset.name, x: +a.dataset.ote, y: +a.dataset.top, q: a.dataset.q, href: a.getAttribute("href"), track: a.getAttribute("data-track"), star: !!a.querySelector(".star") }; });
+      var W = 860, H = 760, L = 62, R = 16, Tp = 14, B = 46;
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.innerHTML = "";
+      var xs = rows.map(function (r) { return r.x; }), ys = rows.map(function (r) { return r.y; });
+      var sx = step(Math.max.apply(0, xs) - Math.min.apply(0, xs), 8), sy = step(Math.max.apply(0, ys) - Math.min.apply(0, ys), 8);
+      var x0 = Math.floor(Math.min.apply(0, xs) * 0.95 / sx) * sx, x1 = Math.ceil(Math.max.apply(0, xs) * 1.04 / sx) * sx;
+      var y0 = Math.floor(Math.min.apply(0, ys) * 0.9 / sy) * sy, y1 = Math.ceil(Math.max.apply(0, ys) * 1.06 / sy) * sy;
+      function X(v) { return L + (v - x0) / (x1 - x0) * (W - L - R); }
+      function Y(v) { return H - B - (v - y0) / (y1 - y0) * (H - Tp - B); }
+      var clip = el("clipPath", { id: "pc" }, el("defs", {}, svg)); el("rect", { x: L, y: Tp, width: W - L - R, height: H - Tp - B }, clip);
+      el("rect", { x: L, y: Tp, width: W - L - R, height: H - Tp - B, fill: "#fafbfc" }, svg);
+      var g = el("g", { "clip-path": "url(#pc)" }, svg);
+      [3, 4, 5].forEach(function (k) { el("polygon", { points: [X(x0), Y(k * x0), X(x1), Y(k * x1), X(x1), Tp - 2000, X(x0), Tp - 2000].join(" "), fill: "#00b876", "fill-opacity": 0.06 }, g); });
+      var boxes = [];
+      [2, 3, 4, 5, 6].forEach(function (k) {
+        el("line", { x1: X(x0), y1: Y(k * x0), x2: X(x1), y2: Y(k * x1), stroke: "#9aa8b4", "stroke-dasharray": "4 4" }, g);
+        [0.05, 0.12, 0.2, 0.3, 0.4, 0.5].some(function (f) {
+          var xv = Math.min(x1, y1 / k) - (x1 - x0) * f, yv = k * xv;
+          if (!(xv > x0 && yv > y0 && yv < y1)) return false;
+          var px = X(xv), py = Y(yv);
+          if (rows.some(function (r) { return Math.abs(X(r.x) - px) < 30 && Math.abs(Y(r.y) - py) < 15; })) return false;
+          el("rect", { x: px - 24, y: py - 9, width: 48, height: 18, rx: 9, fill: k >= 4 ? "#198754" : "#022c4b" }, svg); txt(svg, px, py + 4, k + "x OTE", { fill: "#fff", "text-anchor": "middle", "font-weight": 500 }); boxes.push([px - 24, py - 9, px + 24, py + 9]);
+          return true;
+        });
+      });
+      for (var v = x0; v <= x1; v += sx) txt(svg, X(v), H - B + 17, money(v), { "text-anchor": "middle", fill: "#5c6b77" });
+      for (var w = y0; w <= y1; w += sy) txt(svg, L - 8, Y(w) + 4, money(w), { "text-anchor": "end", fill: "#5c6b77" });
+      txt(svg, L + (W - L - R) / 2, H - 8, "Median on-target earnings (OTE)", { "text-anchor": "middle", "font-weight": 500, "font-size": 12 });
+      txt(svg, 12, Tp + (H - Tp - B) / 2, "Top performer earnings", { "text-anchor": "middle", "font-weight": 500, "font-size": 12, transform: "rotate(-90 12 " + (Tp + (H - Tp - B) / 2) + ")" });
+      rows.forEach(function (r) { r.px = X(r.x); r.py = Y(r.y); });
+      var seen = {}; rows.forEach(function (r) { var k = Math.round(r.px / 6) + "," + Math.round(r.py / 6); var n = seen[k] || 0; seen[k] = n + 1; if (n) { r.px += 7 * n; } boxes.push([r.px - 4, r.py - 4, r.px + 4, r.py + 4]); });
+      var ctx = document.createElement("canvas").getContext("2d"); ctx.font = '11px soehne, "Helvetica Neue", Arial';
+      function hit(b) { if (b[0] < L + 2 || b[2] > W - 2 || b[1] < Tp || b[3] > H - B) return true; return boxes.some(function (o) { return b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]; }); }
+      rows.forEach(function (r) {
+        var s = r.name + (r.star ? "*" : "") + " (" + r.q + "%)", tw = ctx.measureText(s).width + 2, th = 12, best = null;
+        [7, 15, 26, 38, 52, 68, 86].some(function (d) {
+          return [0, 180, -35, 35, -145, 145, -90, 90, -60, 60, -120, 120].some(function (deg) {
+            var a = deg * Math.PI / 180, cx = r.px + Math.cos(a) * d, cy = r.py + Math.sin(a) * d, c = Math.cos(a);
+            var bx = c > 0.35 ? cx : c < -0.35 ? cx - tw : cx - tw / 2, b = [bx, cy - th / 2, bx + tw, cy + th / 2];
+            if (hit(b)) return false; best = { b: b, d: d }; return true; });
+        });
+        if (!best) best = { b: [r.px + 7, r.py - 6, r.px + 7 + tw, r.py + 6], d: 7 };
+        boxes.push(best.b);
+        var a = el("a", { href: r.href, "data-track": "chart:" + r.track }, svg);
+        if (best.d > 15) el("line", { x1: r.px, y1: r.py, x2: Math.max(best.b[0], Math.min(r.px, best.b[2])), y2: (best.b[1] + best.b[3]) / 2, stroke: "#9aa8b4", "stroke-width": 0.7 }, a);
+        el("circle", { cx: r.px, cy: r.py, r: 4, fill: r.y / r.x >= 4 ? "#00a86b" : "#0077cc" }, a);
+        txt(a, best.b[0] + 1, best.b[3] - 2, s);
+      });
+    }
+    function show() {
+      var t = T[seg], list = document.querySelectorAll(".orgs");
+      [].forEach.call(list, function (o) { o.hidden = !(view === "table" && o.dataset.seg === seg); });
+      var n = document.querySelector('.orgs[data-seg="' + seg + '"]').querySelectorAll(".org").length;
+      document.getElementById("chart").hidden = view !== "chart";
+      document.querySelector("h1").textContent = t.h + " Jobs: OTE vs. Top Performer Earnings";
+      document.querySelector(".hero p").textContent = "Median OTE, top performer earnings and % hitting quota for " + t.who + " at " + n + " tech orgs.";
+      document.querySelector(".card-head h2").innerHTML = t.label + ' <span class="pill">' + n + "</span>";
+      document.querySelector(".card-head .sort").textContent = view === "table" ? "Sorted by top performer earnings" : "Top performer earnings vs. median OTE";
+      [].forEach.call(document.querySelectorAll(".notes p"), function (p) {
+        p.textContent = p.textContent.replace(/open (enterprise|mid-market|SMB) account executive role/, "open " + t.job + " role").replace(/% of (enterprise|mid-market|SMB) AEs/, "% of " + t.who).replace(/RepVue (Enterprise|Mid Market|SMB) Account Executive salary pages/, "RepVue " + t.role + " salary pages"); });
+      document.querySelector(".small-n").hidden = !document.querySelector('.orgs[data-seg="' + seg + '"] .star');
+      var f = document.querySelector('[data-track="footer-all-salaries"]'); f.href = "https://www.repvue.com/salaries/" + t.page; f.textContent = "See " + (seg === "ent" ? "enterprise AE" : t.label) + " salaries";
+      [].forEach.call(document.querySelectorAll(".tog button"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === (b.dataset.set === "view" ? view : seg))); });
+      if (view === "chart") { draw(); center(); }
+    }
+    function center() {
+      var sc = document.querySelector(".scroller"), dots = svg.querySelectorAll("circle");
+      if (sc.scrollWidth <= sc.clientWidth || !dots.length) return;
+      var xs = [].map.call(dots, function (c) { return +c.getAttribute("cx"); }).sort(function (a, b) { return a - b; });
+      sc.scrollLeft = xs[Math.floor(xs.length / 2)] * sc.scrollWidth / 860 - sc.clientWidth / 2;
+    }
+    document.querySelector(".toggles").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.set === "view") view = b.dataset.v; else seg = b.dataset.v;
+      show();
+      mixpanel.track("Landing Toggle", { site: "go.repvue.com", landing_page: location.pathname, view: view, segment: seg });
+    });
+  })();
   </script>
 
 </body>
