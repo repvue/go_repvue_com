@@ -105,6 +105,7 @@ a{color:inherit;text-decoration:none}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 5px 0 10px}.legend i.g{background:#00a86b;margin-left:0}.legend i.b{background:#0077cc}
 @media (max-width:860px){.swipe{display:block}}
 @media (max-width:560px){.toggles{padding:12px 14px 0}.tog button{padding:8px 11px;font-size:13px}}
+.cta h2 a{color:inherit;text-decoration:underline;text-underline-offset:4px}.cta h2 a:hover{opacity:.8}.cta h2:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -1355,8 +1356,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="cta">
   <div class="wrap">
-    <h2>Enterprise AE pay across more companies</h2>
-    <a class="alt" href="https://www.repvue.com/salaries/enterprise-account-executive" data-track="footer-all-salaries">See enterprise AE salaries</a>
+    <h2><a href="https://www.repvue.com/salaries/enterprise-account-executive" data-track="footer-all-salaries">See Enterprise AE pay across more companies &rarr;</a></h2>
   </div>
 </section>
 
@@ -1453,7 +1453,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       [].forEach.call(document.querySelectorAll(".notes p"), function (p) {
         p.textContent = p.textContent.replace(/open (enterprise|mid-market|SMB) account executive role/, "open " + t.job + " role").replace(/as of Dec \d+, 2026/, "as of Dec " + (seg === "ent" ? 29 : 30) + ", 2026").replace(/% of (enterprise|mid-market|SMB) AEs/, "% of " + t.who).replace(/RepVue (Enterprise|Mid Market|SMB) Account Executive salary pages/, "RepVue " + t.role + " salary pages"); });
       document.querySelector(".small-n").hidden = !document.querySelector('.orgs[data-seg="' + seg + '"] .star');
-      var f = document.querySelector('[data-track="footer-all-salaries"]'); f.href = "https://www.repvue.com/salaries/" + t.page; f.textContent = "See " + (seg === "ent" ? "enterprise AE" : t.label) + " salaries";
+      var f = document.querySelector('[data-track="footer-all-salaries"]'); f.href = "https://www.repvue.com/salaries/" + t.page; f.textContent = "See " + t.label + " pay across more companies \u2192";
       [].forEach.call(document.querySelectorAll(".tog button"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === (b.dataset.set === "view" ? view : seg))); });
       if (view === "chart") { draw(); center(); }
     }
